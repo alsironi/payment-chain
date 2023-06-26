@@ -1,0 +1,21 @@
+<section class='panel' aria-labelledby='customers-title'>
+  <header>
+    <h2 id='customers-title'>Customers</h2>
+    <input [(ngModel)]='filter' (keyup.enter)='reload()' placeholder='Search customers' aria-label='Search customers' />
+    <button type='button' (click)='reload()'>Refresh</button>
+  </header>
+  <p *ngIf='loading'>Loading…</p>
+  <p class='err' *ngIf='error' role='alert'>{{ error }}</p>
+  <table *ngIf='!loading'>
+    <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Active</th><th></th></tr></thead>
+    <tbody>
+      <tr *ngFor='let c of customers'>
+        <td>{{ c.id }}</td>
+        <td><a [routerLink]="['/customers', c.id]">{{ c.name }}</a></td>
+        <td>{{ c.email }}</td>
+        <td>{{ c.active ? 'Yes' : 'No' }}</td>
+        <td><button type='button' (click)='remove(c.id)'>Delete</button></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
