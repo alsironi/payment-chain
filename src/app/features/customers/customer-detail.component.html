@@ -1,0 +1,10 @@
+<section class='panel' *ngIf='customer'>
+  <h2>{{ customer.name }}</h2>
+  <dl>
+    <dt>Email</dt><dd>{{ customer.email }}</dd>
+    <dt>Phone</dt><dd>{{ customer.phone || '—' }}</dd>
+    <dt>Active</dt><dd>{{ customer.active ? 'Yes' : 'No' }}</dd>
+  </dl>
+  <a routerLink='/customers'>Back to list</a>
+</section>
+<p class='err' *ngIf='error' role='alert'>{{ error }}</p>
