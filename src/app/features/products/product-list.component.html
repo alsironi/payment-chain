@@ -1,0 +1,21 @@
+<section class='panel' aria-labelledby='products-title'>
+  <header>
+    <h2 id='products-title'>Products</h2>
+    <input [(ngModel)]='filter' (keyup.enter)='reload()' placeholder='Search products' aria-label='Search products' />
+    <button type='button' (click)='reload()'>Refresh</button>
+  </header>
+  <p *ngIf='loading'>Loading…</p>
+  <p class='err' *ngIf='error' role='alert'>{{ error }}</p>
+  <table *ngIf='!loading'>
+    <thead><tr><th>Code</th><th>Name</th><th>Price</th><th>Active</th><th></th></tr></thead>
+    <tbody>
+      <tr *ngFor='let p of products'>
+        <td>{{ p.code }}</td>
+        <td><a [routerLink]="['/products', p.id]">{{ p.name }}</a></td>
+        <td>{{ p.price | number:'1.2-2' }} {{ p.currency }}</td>
+        <td>{{ p.active ? 'Yes' : 'No' }}</td>
+        <td><button type='button' (click)='remove(p.id)'>Delete</button></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
