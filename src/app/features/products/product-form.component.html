@@ -1,0 +1,13 @@
+<form class='form' [formGroup]='form' (ngSubmit)='submit()'>
+  <h3>{{ product ? 'Edit product' : 'New product' }}</h3>
+  <label>Name <input formControlName='name' /></label>
+  <label>Code <input formControlName='code' /></label>
+  <label>Price <input type='number' formControlName='price' /></label>
+  <label>Currency <input formControlName='currency' /></label>
+  <label>Customer ID <input type='number' formControlName='customerId' /></label>
+  <label><input type='checkbox' formControlName='active' /> Active</label>
+  <div class='actions'>
+    <button type='submit'>Save</button>
+    <button type='button' (click)='cancel.emit()'>Cancel</button>
+  </div>
+</form>
