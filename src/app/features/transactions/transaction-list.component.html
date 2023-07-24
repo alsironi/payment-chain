@@ -1,0 +1,26 @@
+<section class='panel' aria-labelledby='tx-title'>
+  <header>
+    <h2 id='tx-title'>Transactions</h2>
+    <select [(ngModel)]='statusFilter' (change)='reload()' aria-label='Filter by status'>
+      <option value=''>All statuses</option>
+      <option value='pending'>Pending</option>
+      <option value='settled'>Settled</option>
+      <option value='failed'>Failed</option>
+      <option value='cancelled'>Cancelled</option>
+    </select>
+    <button type='button' (click)='reload()'>Refresh</button>
+  </header>
+  <p *ngIf='loading'>Loading…</p>
+  <p class='err' *ngIf='error' role='alert'>{{ error }}</p>
+  <table *ngIf='!loading'>
+    <thead><tr><th>Reference</th><th>Customer</th><th>Amount</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr *ngFor='let t of transactions'>
+        <td><a [routerLink]="['/transactions', t.id]">{{ t.reference }}</a></td>
+        <td>{{ t.customerId }}</td>
+        <td>{{ t.amount | number:'1.2-2' }} {{ t.currency }}</td>
+        <td>{{ t.status }}</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
