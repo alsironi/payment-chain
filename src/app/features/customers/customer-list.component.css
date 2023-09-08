@@ -1,5 +1,1 @@
-.panel{background:#fff;padding:1rem;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
-header{display:flex;gap:.75rem;align-items:center;flex-wrap:wrap;margin-bottom:1rem}
-table{width:100%;border-collapse:collapse}
-th,td{padding:.55rem;border-bottom:1px solid #e5eaf0;text-align:left}
-.err{color:#b91c1c}
+.panel{margin-bottom:1rem}.toolbar{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin:1rem 0}.full{width:100%}.err{color:#b91c1c}

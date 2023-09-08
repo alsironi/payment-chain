@@ -9,6 +9,7 @@ import { CustomerService } from '../../core/services/customer.service';
 })
 export class CustomerListComponent implements OnInit {
   customers: Customer[] = [];
+  displayedColumns = ['id', 'name', 'email', 'active', 'actions'];
   loading = false;
   error = '';
   filter = '';
