@@ -1,21 +1,20 @@
-<section class='panel' aria-labelledby='products-title'>
-  <header>
-    <h2 id='products-title'>Products</h2>
-    <input [(ngModel)]='filter' (keyup.enter)='reload()' placeholder='Search products' aria-label='Search products' />
-    <button type='button' (click)='reload()'>Refresh</button>
-  </header>
-  <p *ngIf='loading'>Loading…</p>
-  <p class='err' *ngIf='error' role='alert'>{{ error }}</p>
-  <table *ngIf='!loading'>
-    <thead><tr><th>Code</th><th>Name</th><th>Price</th><th>Active</th><th></th></tr></thead>
-    <tbody>
-      <tr *ngFor='let p of products'>
-        <td>{{ p.code }}</td>
-        <td><a [routerLink]="['/products', p.id]">{{ p.name }}</a></td>
-        <td>{{ p.price | number:'1.2-2' }} {{ p.currency }}</td>
-        <td>{{ p.active ? 'Yes' : 'No' }}</td>
-        <td><button type='button' (click)='remove(p.id)'>Delete</button></td>
-      </tr>
-    </tbody>
-  </table>
-</section>
+<mat-card class='panel'>
+  <mat-card-header><mat-card-title>Products</mat-card-title></mat-card-header>
+  <mat-card-content>
+    <div class='toolbar'>
+      <mat-form-field appearance='outline'><mat-label>Search</mat-label><input matInput [(ngModel)]='filter' (keyup.enter)='reload()' /></mat-form-field>
+      <button mat-raised-button color='primary' type='button' (click)='reload()'>Refresh</button>
+    </div>
+    <mat-spinner *ngIf='loading' diameter='36'></mat-spinner>
+    <p class='err' *ngIf='error' role='alert'>{{ error }}</p>
+    <table mat-table [dataSource]='products' *ngIf='!loading' class='full'>
+      <ng-container matColumnDef='code'><th mat-header-cell *matHeaderCellDef>Code</th><td mat-cell *matCellDef='let p'>{{ p.code }}</td></ng-container>
+      <ng-container matColumnDef='name'><th mat-header-cell *matHeaderCellDef>Name</th><td mat-cell *matCellDef='let p'><a [routerLink]="['/products', p.id]">{{ p.name }}</a></td></ng-container>
+      <ng-container matColumnDef='price'><th mat-header-cell *matHeaderCellDef>Price</th><td mat-cell *matCellDef='let p'>{{ p.price | number:'1.2-2' }} {{ p.currency }}</td></ng-container>
+      <ng-container matColumnDef='active'><th mat-header-cell *matHeaderCellDef>Active</th><td mat-cell *matCellDef='let p'>{{ p.active ? 'Yes' : 'No' }}</td></ng-container>
+      <ng-container matColumnDef='actions'><th mat-header-cell *matHeaderCellDef></th><td mat-cell *matCellDef='let p'><button mat-button color='warn' type='button' (click)='remove(p.id)'>Delete</button></td></ng-container>
+      <tr mat-header-row *matHeaderRowDef='displayedColumns'></tr>
+      <tr mat-row *matRowDef='let row; columns: displayedColumns'></tr>
+    </table>
+  </mat-card-content>
+</mat-card>

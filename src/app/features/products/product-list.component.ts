@@ -9,6 +9,7 @@ import { ProductService } from '../../core/services/product.service';
 })
 export class ProductListComponent implements OnInit {
   products: Product[] = [];
+  displayedColumns = ['code', 'name', 'price', 'active', 'actions'];
   loading = false;
   error = '';
   filter = '';
