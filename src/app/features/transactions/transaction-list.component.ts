@@ -9,6 +9,7 @@ import { TransactionService } from '../../core/services/transaction.service';
 })
 export class TransactionListComponent implements OnInit {
   transactions: Transaction[] = [];
+  displayedColumns = ['reference', 'customerId', 'amount', 'status'];
   loading = false;
   error = '';
   statusFilter: TransactionStatus | '' = '';
@@ -20,8 +21,7 @@ export class TransactionListComponent implements OnInit {
   reload(): void {
     this.loading = true;
     this.error = '';
-    const status = this.statusFilter || null;
-    this.api.getAll(status).subscribe({
+    this.api.getAll(this.statusFilter || null).subscribe({
       next: (items) => { this.transactions = items; this.loading = false; },
       error: () => { this.error = 'Unable to load transactions'; this.loading = false; }
     });
