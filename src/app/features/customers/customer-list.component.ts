@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Customer } from '../../core/models/customer.model';
+import { Customer, CustomerPayload } from '../../core/models/customer.model';
 import { CustomerService } from '../../core/services/customer.service';
 
 @Component({
@@ -13,6 +13,8 @@ export class CustomerListComponent implements OnInit {
   loading = false;
   error = '';
   filter = '';
+  selected: Customer | null = null;
+  saving = false;
 
   constructor(private readonly api: CustomerService) {}
 
@@ -24,6 +26,19 @@ export class CustomerListComponent implements OnInit {
     this.api.getAll(this.filter).subscribe({
       next: (items) => { this.customers = items; this.loading = false; },
       error: () => { this.error = 'Unable to load customers'; this.loading = false; }
+    });
+  }
+
+  edit(c: Customer): void { this.selected = c; }
+  clear(): void { this.selected = null; }
+
+  onSave(payload: CustomerPayload): void {
+    if (this.saving) return;
+    this.saving = true;
+    const req$ = this.selected ? this.api.update(this.selected.id, payload) : this.api.create(payload);
+    req$.subscribe({
+      next: () => { this.saving = false; this.selected = null; this.reload(); },
+      error: () => { this.saving = false; this.error = 'Save failed'; }
     });
   }
 
