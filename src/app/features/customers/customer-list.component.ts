@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Customer, CustomerPayload } from '../../core/models/customer.model';
 import { CustomerService } from '../../core/services/customer.service';
+import { filterByEmailDomain } from '../../shared/utils/email-domain.filter';
 
 @Component({
   selector: 'app-customer-list',
@@ -15,6 +16,7 @@ export class CustomerListComponent implements OnInit {
   filter = '';
   selected: Customer | null = null;
   saving = false;
+  domainFilter = '';
 
   constructor(private readonly api: CustomerService) {}
 
@@ -24,7 +26,10 @@ export class CustomerListComponent implements OnInit {
     this.loading = true;
     this.error = '';
     this.api.getAll(this.filter).subscribe({
-      next: (items) => { this.customers = items; this.loading = false; },
+      next: (items) => {
+        this.customers = filterByEmailDomain(items, this.domainFilter);
+        this.loading = false;
+      },
       error: () => { this.error = 'Unable to load customers'; this.loading = false; }
     });
   }
@@ -37,8 +42,10 @@ export class CustomerListComponent implements OnInit {
     this.saving = true;
     const req$ = this.selected ? this.api.update(this.selected.id, payload) : this.api.create(payload);
     req$.subscribe({
-      next: () => { this.saving = false; this.selected = null; this.reload(); },
-      error: () => { this.saving = false; this.error = 'Save failed'; }
+      next: () => { this.saving = false;
+  domainFilter = ''; this.selected = null; this.reload(); },
+      error: () => { this.saving = false;
+  domainFilter = ''; this.error = 'Save failed'; }
     });
   }
 

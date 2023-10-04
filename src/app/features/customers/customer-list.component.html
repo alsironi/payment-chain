@@ -6,6 +6,7 @@
         <mat-label>Search</mat-label>
         <input matInput [(ngModel)]='filter' (keyup.enter)='reload()' />
       </mat-form-field>
+      <mat-form-field appearance='outline'><mat-label>Email domain</mat-label><input matInput [(ngModel)]='domainFilter' (keyup.enter)='reload()' /></mat-form-field>
       <button mat-raised-button color='primary' type='button' (click)='reload()'>Refresh</button>
     </div>
     <mat-spinner *ngIf='loading' diameter='36'></mat-spinner>
