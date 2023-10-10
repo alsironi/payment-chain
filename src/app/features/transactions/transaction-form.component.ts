@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
+import { amountPositive } from '../../shared/validators/amount.validators';
 import { Transaction, TransactionPayload } from '../../core/models/transaction.model';
 
 @Component({
@@ -16,7 +17,7 @@ export class TransactionFormComponent implements OnChanges {
     reference: ['', Validators.required],
     customerId: [0, [Validators.required, Validators.min(1)]],
     productId: [0, [Validators.required, Validators.min(1)]],
-    amount: [0, [Validators.required, Validators.min(0.01)]],
+    amount: [0, [Validators.required, amountPositive()]],
     currency: ['EUR', Validators.required],
     status: ['pending' as const, Validators.required]
   });
