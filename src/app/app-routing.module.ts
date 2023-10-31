@@ -3,6 +3,7 @@ import { RouterModule, Routes } from '@angular/router';
 import { CustomerListComponent } from './features/customers/customer-list.component';
 import { CustomerDetailComponent } from './features/customers/customer-detail.component';
 import { ProductListComponent } from './features/products/product-list.component';
+import { ProductDetailComponent } from './features/products/product-detail.component';
 import { TransactionListComponent } from './features/transactions/transaction-list.component';
 
 const routes: Routes = [
@@ -10,6 +11,7 @@ const routes: Routes = [
   { path: 'customers', component: CustomerListComponent },
   { path: 'customers/:id', component: CustomerDetailComponent },
   { path: 'products', component: ProductListComponent },
+  { path: 'products/:id', component: ProductDetailComponent },
   { path: 'transactions', component: TransactionListComponent }
 ];
 

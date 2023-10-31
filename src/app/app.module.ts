@@ -12,6 +12,7 @@ import { CustomerDetailComponent } from './features/customers/customer-detail.co
 import { CustomerFormComponent } from './features/customers/customer-form.component';
 import { ProductListComponent } from './features/products/product-list.component';
 import { ProductFormComponent } from './features/products/product-form.component';
+import { ProductDetailComponent } from './features/products/product-detail.component';
 import { TransactionListComponent } from './features/transactions/transaction-list.component';
 import { TransactionFormComponent } from './features/transactions/transaction-form.component';
 
@@ -23,6 +24,7 @@ import { TransactionFormComponent } from './features/transactions/transaction-fo
     CustomerFormComponent,
     ProductListComponent,
     ProductFormComponent,
+    ProductDetailComponent,
     TransactionListComponent,
     TransactionFormComponent
   ],

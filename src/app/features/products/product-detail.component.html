@@ -1,0 +1,10 @@
+<mat-card *ngIf='product'>
+  <mat-card-title>{{ product.name }}</mat-card-title>
+  <mat-card-content>
+    <p>Code: {{ product.code }}</p>
+    <p>Price: {{ product.price | number:'1.2-2' }} {{ product.currency }}</p>
+    <p>Customer: {{ product.customerId || '—' }}</p>
+  </mat-card-content>
+  <a mat-button routerLink='/products'>Back</a>
+</mat-card>
+<p class='err' *ngIf='error' role='alert'>{{ error }}</p>
