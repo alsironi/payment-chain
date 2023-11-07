@@ -15,6 +15,7 @@ import { ProductFormComponent } from './features/products/product-form.component
 import { ProductDetailComponent } from './features/products/product-detail.component';
 import { TransactionListComponent } from './features/transactions/transaction-list.component';
 import { TransactionFormComponent } from './features/transactions/transaction-form.component';
+import { TransactionDetailComponent } from './features/transactions/transaction-detail.component';
 
 @NgModule({
   declarations: [
@@ -26,7 +27,8 @@ import { TransactionFormComponent } from './features/transactions/transaction-fo
     ProductFormComponent,
     ProductDetailComponent,
     TransactionListComponent,
-    TransactionFormComponent
+    TransactionFormComponent,
+    TransactionDetailComponent
   ],
   imports: [
     BrowserModule,
