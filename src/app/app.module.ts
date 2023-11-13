@@ -6,6 +6,7 @@ import { HttpErrorInterceptor } from './core/interceptors/http-error.interceptor
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { AppRoutingModule } from './app-routing.module';
 import { MaterialSharedModule } from './shared/material.module';
+import { MoneyPipe } from './shared/pipes/money.pipe';
 import { AppComponent } from './app.component';
 import { CustomerListComponent } from './features/customers/customer-list.component';
 import { CustomerDetailComponent } from './features/customers/customer-detail.component';
@@ -28,7 +29,8 @@ import { TransactionDetailComponent } from './features/transactions/transaction-
     ProductDetailComponent,
     TransactionListComponent,
     TransactionFormComponent,
-    TransactionDetailComponent
+    TransactionDetailComponent,
+    MoneyPipe
   ],
   imports: [
     BrowserModule,
