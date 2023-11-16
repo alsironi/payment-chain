@@ -1,9 +1,8 @@
-<main class='shell'>
-  <nav class='nav'>
-    <strong>{{ title }}</strong>
-    <a routerLink='/customers'>Customers</a>
-    <a routerLink='/products'>Products</a>
-    <a routerLink='/transactions'>Transactions</a>
-  </nav>
-  <router-outlet></router-outlet>
-</main>
+<mat-toolbar color='primary'>
+  <span>{{ title }}</span>
+  <span class='spacer'></span>
+  <a mat-button routerLink='/customers'>Customers</a>
+  <a mat-button routerLink='/products'>Products</a>
+  <a mat-button routerLink='/transactions'>Transactions</a>
+</mat-toolbar>
+<main class='shell'><router-outlet></router-outlet></main>
