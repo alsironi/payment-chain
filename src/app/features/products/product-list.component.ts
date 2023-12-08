@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Product } from '../../core/models/product.model';
+import { Product, ProductPayload } from '../../core/models/product.model';
 import { ProductService } from '../../core/services/product.service';
 
 @Component({
@@ -13,6 +13,8 @@ export class ProductListComponent implements OnInit {
   loading = false;
   error = '';
   filter = '';
+  selected: Product | null = null;
+  saving = false;
 
   constructor(private readonly api: ProductService) {}
 
@@ -24,6 +26,19 @@ export class ProductListComponent implements OnInit {
     this.api.getAll(this.filter).subscribe({
       next: (items) => { this.products = items; this.loading = false; },
       error: () => { this.error = 'Unable to load products'; this.loading = false; }
+    });
+  }
+
+  edit(p: Product): void { this.selected = p; }
+  clear(): void { this.selected = null; }
+
+  onSave(payload: ProductPayload): void {
+    if (this.saving) return;
+    this.saving = true;
+    const req$ = this.selected ? this.api.update(this.selected.id, payload) : this.api.create(payload);
+    req$.subscribe({
+      next: () => { this.saving = false; this.selected = null; this.reload(); },
+      error: () => { this.saving = false; this.error = 'Save failed'; }
     });
   }
 
