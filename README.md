@@ -1,8 +1,6 @@
 # Payment Chain
 
-Angular **16** client for financial-sector APIs: customers, products, and transactions.
-
-Stack: Angular Material (indigo-pink), HttpClient, reactive forms.
+Angular **16.1** · Angular Material · customers / products / transactions
 
 ```bash
 npm install && npm start
