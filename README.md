@@ -1,6 +1,6 @@
 # Payment Chain
 
-Angular **16.1** · Angular Material · customers / products / transactions
+Angular **17** · standalone migration · Material tables
 
 ```bash
 npm install && npm start
