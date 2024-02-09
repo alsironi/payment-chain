@@ -1,10 +1,13 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Customer } from '../../core/models/customer.model';
 import { CustomerService } from '../../core/services/customer.service';
 
 @Component({
   selector: 'app-customer-detail',
+  standalone: true,
+  imports: [CommonModule, RouterLink],
   templateUrl: './customer-detail.component.html',
   styleUrls: ['./customer-detail.component.css']
 })
