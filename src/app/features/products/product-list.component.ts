@@ -1,9 +1,26 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatTableModule } from '@angular/material/table';
 import { Product, ProductPayload } from '../../core/models/product.model';
 import { ProductService } from '../../core/services/product.service';
+import { MoneyPipe } from '../../shared/pipes/money.pipe';
+import { ProductFormComponent } from './product-form.component';
 
 @Component({
   selector: 'app-product-list',
+  standalone: true,
+  imports: [
+    CommonModule, FormsModule, RouterLink, MoneyPipe, ProductFormComponent,
+    MatButtonModule, MatCardModule, MatFormFieldModule, MatInputModule,
+    MatProgressSpinnerModule, MatTableModule
+  ],
   templateUrl: './product-list.component.html',
   styleUrls: ['./product-list.component.css']
 })

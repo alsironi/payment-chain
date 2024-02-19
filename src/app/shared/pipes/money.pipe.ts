@@ -1,6 +1,6 @@
 import { Pipe, PipeTransform } from '@angular/core';
 
-@Pipe({ name: 'money' })
+@Pipe({ name: 'money', standalone: true })
 export class MoneyPipe implements PipeTransform {
   transform(value: number, currency = 'EUR'): string {
     return new Intl.NumberFormat('en-IE', { style: 'currency', currency }).format(value || 0);
