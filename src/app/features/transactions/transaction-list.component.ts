@@ -1,9 +1,25 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatSelectModule } from '@angular/material/select';
+import { MatTableModule } from '@angular/material/table';
 import { Transaction, TransactionStatus } from '../../core/models/transaction.model';
 import { TransactionService } from '../../core/services/transaction.service';
+import { MoneyPipe } from '../../shared/pipes/money.pipe';
 
 @Component({
   selector: 'app-transaction-list',
+  standalone: true,
+  imports: [
+    CommonModule, FormsModule, RouterLink, MoneyPipe,
+    MatButtonModule, MatCardModule, MatFormFieldModule, MatSelectModule,
+    MatProgressSpinnerModule, MatTableModule
+  ],
   templateUrl: './transaction-list.component.html',
   styleUrls: ['./transaction-list.component.css']
 })

@@ -1,7 +1,7 @@
 <mat-card *ngIf='transaction'>
   <mat-card-title>{{ transaction.reference }}</mat-card-title>
   <mat-card-content>
-    <p>Amount: {{ transaction.amount | number:'1.2-2' }} {{ transaction.currency }}</p>
+    <p>Amount: {{ transaction.amount | money:transaction.currency }}</p>
     <p>Status: {{ transaction.status }}</p>
     <p>Customer #{{ transaction.customerId }} · Product #{{ transaction.productId }}</p>
   </mat-card-content>
