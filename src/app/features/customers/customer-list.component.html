@@ -11,15 +11,16 @@
     </div>
     <mat-spinner *ngIf='loading' diameter='36'></mat-spinner>
     <p class='err' *ngIf='error' role='alert'>{{ error }}</p>
-    <table mat-table [dataSource]='customers' *ngIf='!loading' class='full'>
+    <table mat-table [dataSource]='customers' matSort *ngIf='!loading' class='full'>
       <ng-container matColumnDef='id'><th mat-header-cell *matHeaderCellDef>ID</th><td mat-cell *matCellDef='let c'>{{ c.id }}</td></ng-container>
-      <ng-container matColumnDef='name'><th mat-header-cell *matHeaderCellDef>Name</th><td mat-cell *matCellDef='let c'><a [routerLink]="['/customers', c.id]">{{ c.name }}</a></td></ng-container>
-      <ng-container matColumnDef='email'><th mat-header-cell *matHeaderCellDef>Email</th><td mat-cell *matCellDef='let c'>{{ c.email }}</td></ng-container>
+      <ng-container matColumnDef='name'><th mat-header-cell *matHeaderCellDef mat-sort-header>Name</th><td mat-cell *matCellDef='let c'><a [routerLink]="['/customers', c.id]">{{ c.name }}</a></td></ng-container>
+      <ng-container matColumnDef='email'><th mat-header-cell *matHeaderCellDef mat-sort-header>Email</th><td mat-cell *matCellDef='let c'>{{ c.email }}</td></ng-container>
       <ng-container matColumnDef='active'><th mat-header-cell *matHeaderCellDef>Active</th><td mat-cell *matCellDef='let c'>{{ c.active ? 'Yes' : 'No' }}</td></ng-container>
       <ng-container matColumnDef='actions'><th mat-header-cell *matHeaderCellDef></th><td mat-cell *matCellDef='let c'><button mat-button type='button' (click)='edit(c)'>Edit</button><button mat-button color='warn' type='button' (click)='remove(c.id)'>Delete</button></td></ng-container>
       <tr mat-header-row *matHeaderRowDef='displayedColumns'></tr>
       <tr mat-row *matRowDef='let row; columns: displayedColumns'></tr>
     </table>
+    <mat-paginator [pageSizeOptions]='[5,10,25]' showFirstLastButtons></mat-paginator>
   </mat-card-content>
 </mat-card>
 

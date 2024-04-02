@@ -8,6 +8,8 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatTableModule } from '@angular/material/table';
+import { MatSortModule } from '@angular/material/sort';
+import { MatPaginatorModule } from '@angular/material/paginator';
 import { Customer, CustomerPayload } from '../../core/models/customer.model';
 import { CustomerService } from '../../core/services/customer.service';
 import { filterByEmailDomain } from '../../shared/utils/email-domain.filter';
@@ -19,7 +21,7 @@ import { CustomerFormComponent } from './customer-form.component';
   imports: [
     CommonModule, FormsModule, RouterLink, CustomerFormComponent,
     MatButtonModule, MatCardModule, MatFormFieldModule, MatInputModule,
-    MatProgressSpinnerModule, MatTableModule
+    MatProgressSpinnerModule, MatTableModule, MatSortModule, MatPaginatorModule
   ],
   templateUrl: './customer-list.component.html',
   styleUrls: ['./customer-list.component.css']
