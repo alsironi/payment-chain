@@ -8,6 +8,8 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatTableModule } from '@angular/material/table';
+import { MatSortModule } from '@angular/material/sort';
+import { MatPaginatorModule } from '@angular/material/paginator';
 import { Product, ProductPayload } from '../../core/models/product.model';
 import { ProductService } from '../../core/services/product.service';
 import { MoneyPipe } from '../../shared/pipes/money.pipe';
@@ -19,7 +21,7 @@ import { ProductFormComponent } from './product-form.component';
   imports: [
     CommonModule, FormsModule, RouterLink, MoneyPipe, ProductFormComponent,
     MatButtonModule, MatCardModule, MatFormFieldModule, MatInputModule,
-    MatProgressSpinnerModule, MatTableModule
+    MatProgressSpinnerModule, MatTableModule, MatSortModule, MatPaginatorModule
   ],
   templateUrl: './product-list.component.html',
   styleUrls: ['./product-list.component.css']
