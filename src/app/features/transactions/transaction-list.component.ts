@@ -8,6 +8,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSelectModule } from '@angular/material/select';
 import { MatTableModule } from '@angular/material/table';
+import { MatChipsModule } from '@angular/material/chips';
 import { MatSortModule } from '@angular/material/sort';
 import { MatPaginatorModule } from '@angular/material/paginator';
 import { Transaction, TransactionStatus } from '../../core/models/transaction.model';
@@ -20,7 +21,7 @@ import { MoneyPipe } from '../../shared/pipes/money.pipe';
   imports: [
     CommonModule, FormsModule, RouterLink, MoneyPipe,
     MatButtonModule, MatCardModule, MatFormFieldModule, MatSelectModule,
-    MatProgressSpinnerModule, MatTableModule, MatSortModule, MatPaginatorModule
+    MatProgressSpinnerModule, MatTableModule, MatSortModule, MatPaginatorModule, MatChipsModule
   ],
   templateUrl: './transaction-list.component.html',
   styleUrls: ['./transaction-list.component.css']
