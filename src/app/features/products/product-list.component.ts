@@ -28,7 +28,7 @@ import { ProductFormComponent } from './product-form.component';
 })
 export class ProductListComponent implements OnInit {
   products: Product[] = [];
-  displayedColumns = ['code', 'name', 'price', 'active', 'actions'];
+  displayedColumns = ['code', 'name', 'customer', 'price', 'active', 'actions'];
   loading = false;
   error = '';
   filter = '';
