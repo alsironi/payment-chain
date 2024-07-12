@@ -12,6 +12,7 @@ import { MatSortModule } from '@angular/material/sort';
 import { MatPaginatorModule } from '@angular/material/paginator';
 import { Customer, CustomerPayload } from '../../core/models/customer.model';
 import { CustomerService } from '../../core/services/customer.service';
+import { NotificationService } from '../../core/services/notification.service';
 import { filterByEmailDomain } from '../../shared/utils/email-domain.filter';
 import { CustomerFormComponent } from './customer-form.component';
 
@@ -36,7 +37,7 @@ export class CustomerListComponent implements OnInit {
   selected: Customer | null = null;
   saving = false;
 
-  constructor(private readonly api: CustomerService) {}
+  constructor(private readonly api: CustomerService, private readonly notify: NotificationService) {}
 
   ngOnInit(): void { this.reload(); }
 
@@ -61,14 +62,14 @@ export class CustomerListComponent implements OnInit {
     const req$ = this.selected ? this.api.update(this.selected.id, payload) : this.api.create(payload);
     req$.subscribe({
       next: () => { this.saving = false; this.selected = null; this.reload(); },
-      error: () => { this.saving = false; this.error = 'Save failed'; }
+      error: () => { this.saving = false; this.error = 'Save failed'; this.notify.error('Save failed'); }
     });
   }
 
   remove(id: number): void {
     this.api.delete(id).subscribe({
       next: () => this.reload(),
-      error: () => (this.error = 'Delete failed')
+      error: () => { this.error = 'Delete failed'; this.notify.error('Delete failed'); }
     });
   }
 }
