@@ -27,3 +27,5 @@
     <mat-paginator [pageSizeOptions]='[5,10,25]' showFirstLastButtons></mat-paginator>
   </mat-card-content>
 </mat-card>
+
+<app-transaction-form [transaction]='selected' (save)='onSave($event)' (cancel)='clear()'></app-transaction-form>
