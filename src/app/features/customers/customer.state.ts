@@ -7,3 +7,11 @@ export const errorSignal = signal('');
 export const querySignal = signal('');
 export const customerCount = computed(() => customersSignal().length);
 export const activeCustomerCount = computed(() => customersSignal().filter((c) => c.active).length);
+
+export const filteredCustomers = computed(() => {
+  const q = querySignal().trim().toLowerCase();
+  if (!q) return customersSignal();
+  return customersSignal().filter(
+    (c) => c.name.toLowerCase().includes(q) || c.email.toLowerCase().includes(q)
+  );
+});
