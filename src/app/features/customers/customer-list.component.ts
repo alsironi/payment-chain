@@ -15,6 +15,7 @@ import { CustomerService } from '../../core/services/customer.service';
 import { NotificationService } from '../../core/services/notification.service';
 import { filterByEmailDomain } from '../../shared/utils/email-domain.filter';
 import { CustomerFormComponent } from './customer-form.component';
+import { removeLocal } from './customer-optimistic';
 import {
   activeCustomerCount,
   customerCount,
@@ -79,9 +80,15 @@ export class CustomerListComponent implements OnInit {
   }
 
   remove(id: number): void {
+    const previous = customersSignal();
+    customersSignal.set(removeLocal(previous, id));
     this.api.delete(id).subscribe({
       next: () => this.reload(),
-      error: () => { errorSignal.set('Delete failed'); this.notify.error('Delete failed'); }
+      error: () => {
+        customersSignal.set(previous);
+        errorSignal.set('Delete failed');
+        this.notify.error('Delete failed');
+      }
     });
   }
 }
