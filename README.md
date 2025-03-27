@@ -1,6 +1,6 @@
 # Payment Chain
 
-Angular **18.1** · standalone · MatSort/Paginator · chips · auth guard · cache
+Angular **19** · Signals · Material 19 · optimistic updates
 
 ```bash
 npm install && npm start
