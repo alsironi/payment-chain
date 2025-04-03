@@ -1,5 +1,5 @@
 <form class='form' [formGroup]='form' (ngSubmit)='submit()'>
-  <h3>{{ customer ? 'Edit customer' : 'New customer' }}</h3>
+  <h3>{{ customer() ? 'Edit customer' : 'New customer' }}</h3>
   <mat-form-field appearance='outline'><mat-label>Name</mat-label><input matInput formControlName='name' /></mat-form-field>
   <mat-form-field appearance='outline'><mat-label>Email</mat-label><input matInput type='email' formControlName='email' /></mat-form-field>
   <mat-form-field appearance='outline'><mat-label>Phone</mat-label><input matInput formControlName='phone' /></mat-form-field>

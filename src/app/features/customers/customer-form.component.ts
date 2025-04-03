@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
+import { Component, OnChanges, SimpleChanges, input, output } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCheckboxModule } from '@angular/material/checkbox';
@@ -16,13 +16,14 @@ import { createCustomerForm } from './customer.form';
   styleUrls: ['./customer-form.component.css']
 })
 export class CustomerFormComponent implements OnChanges {
-  @Input() customer: Customer | null = null;
-  @Output() save = new EventEmitter<CustomerPayload>();
-  @Output() cancel = new EventEmitter<void>();
+  readonly customer = input<Customer | null>(null);
+  readonly save = output<CustomerPayload>();
+  readonly cancel = output<void>();
   form = createCustomerForm();
 
-  ngOnChanges(changes: SimpleChanges): void {
-    if (changes['customer'] && this.customer) this.form.patchValue(this.customer);
+  ngOnChanges(_changes: SimpleChanges): void {
+    const current = this.customer();
+    if (current) this.form.patchValue(current);
   }
 
   submit(): void {
