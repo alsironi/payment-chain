@@ -16,6 +16,7 @@ import { NotificationService } from '../../core/services/notification.service';
 import { filterByEmailDomain } from '../../shared/utils/email-domain.filter';
 import { CustomerFormComponent } from './customer-form.component';
 import { removeLocal } from './customer-optimistic';
+import { CustomerStore } from './customer.store';
 import {
   activeCustomerCount,
   customerCount,
@@ -49,7 +50,11 @@ export class CustomerListComponent implements OnInit {
   selected: Customer | null = null;
   saving = false;
 
-  constructor(private readonly api: CustomerService, private readonly notify: NotificationService) {}
+  constructor(
+    private readonly api: CustomerService,
+    private readonly notify: NotificationService,
+    private readonly store: CustomerStore
+  ) {}
 
   ngOnInit(): void { this.reload(); }
 
@@ -59,7 +64,8 @@ export class CustomerListComponent implements OnInit {
     querySignal.set(this.filter);
     this.api.getAll(this.filter).subscribe({
       next: (items) => {
-        customersSignal.set(filterByEmailDomain(items, this.domainFilter));
+        const mapped = filterByEmailDomain(items, this.domainFilter);
+        this.store.setAll(mapped);
         loadingSignal.set(false);
       },
       error: () => { errorSignal.set('Unable to load customers'); loadingSignal.set(false); }
