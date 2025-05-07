@@ -1,13 +1,13 @@
 <mat-card class='panel'>
-  <mat-card-header><mat-card-title>Products</mat-card-title></mat-card-header>
+  <mat-card-header><mat-card-title>Products ({{ count() }}) · active {{ active() }}</mat-card-title></mat-card-header>
   <mat-card-content>
     <div class='toolbar'>
       <mat-form-field appearance='outline'><mat-label>Search</mat-label><input matInput [(ngModel)]='filter' (keyup.enter)='reload()' /></mat-form-field>
       <button mat-raised-button color='primary' type='button' (click)='reload()'>Refresh</button>
     </div>
-    <mat-spinner *ngIf='loading' diameter='36'></mat-spinner>
-    <p class='err' *ngIf='error' role='alert'>{{ error }}</p>
-    <table mat-table [dataSource]='products' matSort *ngIf='!loading' class='full' aria-label='Products table'>
+    <mat-spinner *ngIf='loading()' diameter='36'></mat-spinner>
+    <p class='err' *ngIf='error()' role='alert'>{{ error() }}</p>
+    <table mat-table [dataSource]='products()' matSort *ngIf='!loading()' class='full' aria-label='Products table'>
       <ng-container matColumnDef='code'><th mat-header-cell *matHeaderCellDef>Code</th><td mat-cell *matCellDef='let p'>{{ p.code }}</td></ng-container>
       <ng-container matColumnDef='name'><th mat-header-cell *matHeaderCellDef mat-sort-header>Name</th><td mat-cell *matCellDef='let p'><a [routerLink]="['/products', p.id]">{{ p.name }}</a></td></ng-container>
       <ng-container matColumnDef='customer'><th mat-header-cell *matHeaderCellDef>Customer</th><td mat-cell *matCellDef='let p'><a *ngIf='p.customerId' [routerLink]="['/customers', p.customerId]">#{{ p.customerId }}</a><span *ngIf='!p.customerId'>—</span></td></ng-container>
@@ -17,9 +17,8 @@
       <tr mat-header-row *matHeaderRowDef='displayedColumns'></tr>
       <tr mat-row *matRowDef='let row; columns: displayedColumns'></tr>
     </table>
-    <p class='empty' *ngIf='!products.length'>No products in catalog.</p>
+    <p class='empty' *ngIf='!products().length'>No products in catalog.</p>
     <mat-paginator [pageSizeOptions]='[5,10,25]' showFirstLastButtons></mat-paginator>
   </mat-card-content>
 </mat-card>
-
 <app-product-form [product]='selected' (save)='onSave($event)' (cancel)='clear()'></app-product-form>
