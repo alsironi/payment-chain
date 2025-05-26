@@ -17,6 +17,7 @@ import { filterByEmailDomain } from '../../shared/utils/email-domain.filter';
 import { CustomerFormComponent } from './customer-form.component';
 import { removeLocal } from './customer-optimistic';
 import { CustomerStore } from './customer.store';
+import { registerCustomerTelemetry } from './customer.effects';
 import {
   activeCustomerCount,
   customerCount,
@@ -54,7 +55,9 @@ export class CustomerListComponent implements OnInit {
     private readonly api: CustomerService,
     private readonly notify: NotificationService,
     private readonly store: CustomerStore
-  ) {}
+  ) {
+    registerCustomerTelemetry((line) => console.debug('[customers]', line));
+  }
 
   ngOnInit(): void { this.reload(); }
 
