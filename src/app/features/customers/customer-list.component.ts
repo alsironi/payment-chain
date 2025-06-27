@@ -14,6 +14,7 @@ import { Customer, CustomerPayload } from '../../core/models/customer.model';
 import { CustomerService } from '../../core/services/customer.service';
 import { NotificationService } from '../../core/services/notification.service';
 import { filterByEmailDomain } from '../../shared/utils/email-domain.filter';
+import { toUserMessage } from '../../shared/utils/error-message';
 import { CustomerFormComponent } from './customer-form.component';
 import { removeLocal } from './customer-optimistic';
 import { CustomerStore } from './customer.store';
@@ -71,7 +72,7 @@ export class CustomerListComponent implements OnInit {
         this.store.setAll(mapped);
         loadingSignal.set(false);
       },
-      error: () => { errorSignal.set('Unable to load customers'); loadingSignal.set(false); }
+      error: (err) => { errorSignal.set(toUserMessage(err, 'Unable to load customers')); loadingSignal.set(false); }
     });
   }
 
