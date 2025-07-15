@@ -3,6 +3,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { Customer, CustomerPayload } from '../models/customer.model';
+import { retryWithBackoff } from '../../shared/utils/retry';
 
 @Injectable({ providedIn: 'root' })
 export class CustomerService {
@@ -12,7 +13,7 @@ export class CustomerService {
   getAll(search?: string): Observable<Customer[]> {
     let params = new HttpParams();
     if (search?.trim()) params = params.set('q', search.trim());
-    return this.http.get<Customer[]>(this.url, { params });
+    return this.http.get<Customer[]>(this.url, { params }).pipe(retryWithBackoff());
   }
 
   getById(id: number): Observable<Customer> {
