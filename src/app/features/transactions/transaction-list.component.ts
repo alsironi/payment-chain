@@ -16,6 +16,7 @@ import { NotificationService } from '../../core/services/notification.service';
 import { TransactionService } from '../../core/services/transaction.service';
 import { MoneyPipe } from '../../shared/pipes/money.pipe';
 import { TransactionFormComponent } from './transaction-form.component';
+import { patchStatusLocal } from './transaction-optimistic';
 import {
   settledCount,
   statusFilterSignal,
@@ -62,6 +63,16 @@ export class TransactionListComponent implements OnInit {
     req$.subscribe({
       next: () => { this.saving = false; this.selected = null; this.notify.success('Transaction saved'); this.reload(); },
       error: () => { this.saving = false; txErrorSignal.set('Save failed'); this.notify.error('Save failed'); }
+    });
+  }
+
+  markSettled(id: number): void {
+    const previous = transactionsSignal();
+    transactionsSignal.set(patchStatusLocal(previous, id, 'settled'));
+    const row = previous.find((t) => t.id === id);
+    if (!row) return;
+    this.api.update(id, { ...row, status: 'settled' }).subscribe({
+      error: () => { transactionsSignal.set(previous); this.notify.error('Status update failed'); }
     });
   }
 
