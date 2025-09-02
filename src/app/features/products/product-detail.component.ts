@@ -6,11 +6,12 @@ import { MatCardModule } from '@angular/material/card';
 import { Product } from '../../core/models/product.model';
 import { ProductService } from '../../core/services/product.service';
 import { MoneyPipe } from '../../shared/pipes/money.pipe';
+import { CustomerProductPipe } from '../../shared/pipes/customer-product.pipe';
 
 @Component({
   selector: 'app-product-detail',
   standalone: true,
-  imports: [CommonModule, RouterLink, MatButtonModule, MatCardModule, MoneyPipe],
+  imports: [CommonModule, RouterLink, MatButtonModule, MatCardModule, MoneyPipe, CustomerProductPipe],
   templateUrl: './product-detail.component.html',
   styleUrls: ['./product-detail.component.css']
 })

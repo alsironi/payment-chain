@@ -3,7 +3,7 @@
   <mat-card-content>
     <p>Code: {{ product.code }}</p>
     <p>Price: {{ product.price | money:product.currency }}</p>
-    <p>Customer: {{ product.customerId || '—' }}</p>
+    <p>{{ product.customerId | customerRef }}</p>
   </mat-card-content>
   <a mat-button routerLink='/products'>Back</a>
 </mat-card>
