@@ -4,3 +4,4 @@ html,body{height:100%}
 body{margin:0;font-family:Roboto,Helvetica Neue,sans-serif;background:#f5f7fb;color:#1a2332}
 a{color:#3f51b5;text-decoration:none}
 .snack-ok{--mdc-snackbar-container-color:#166534}.snack-err{--mdc-snackbar-container-color:#b91c1c}
+button.mat-mdc-button:focus-visible,a.mat-mdc-button:focus-visible{outline:2px solid #3f51b5;outline-offset:2px}
