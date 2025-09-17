@@ -15,7 +15,7 @@
       <button mat-raised-button color='primary' type='button' (click)='reload()'>Refresh</button>
     </div>
     <mat-spinner *ngIf='loading()' diameter='36'></mat-spinner>
-    <p class='err' *ngIf='error()' role='alert'>{{ error() }}</p>
+    <div aria-live='polite'><p class='err' *ngIf='error()' role='alert'>{{ error() }}</p></div>
     <table mat-table [dataSource]='transactions()' matSort *ngIf='!loading()' class='full' aria-label='Transactions table'>
       <ng-container matColumnDef='reference'><th mat-header-cell *matHeaderCellDef>Reference</th><td mat-cell *matCellDef='let t'><a [routerLink]="['/transactions', t.id]">{{ t.reference }}</a></td></ng-container>
       <ng-container matColumnDef='customerId'><th mat-header-cell *matHeaderCellDef>Customer</th><td mat-cell *matCellDef='let t'><a [routerLink]="['/customers', t.customerId]">#{{ t.customerId }}</a></td></ng-container>
