@@ -5,7 +5,7 @@ module.exports = function (config) {
     coverageReporter: {
       dir: require('path').join(__dirname, './coverage'),
       reporters: [{ type: 'html' }, { type: 'text-summary' }],
-      check: { global: { statements: 82, branches: 77, functions: 82, lines: 82 } }
+      check: { global: { statements: 88, branches: 83, functions: 88, lines: 88 } }
     },
     browsers: ['ChromeHeadless'],
     singleRun: true
