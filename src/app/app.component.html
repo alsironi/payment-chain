@@ -1,3 +1,4 @@
+<a class='skip-link' href='#main-content'>Skip to content</a>
 <mat-toolbar color='primary'>
   <span>{{ title }}</span>
   <span class='spacer'></span>
@@ -5,4 +6,4 @@
   <a mat-button routerLink='/products'>Products</a>
   <a mat-button routerLink='/transactions'>Transactions</a>
 </mat-toolbar>
-<main class='shell'><router-outlet></router-outlet></main>
+<main id='main-content' class='shell' tabindex='-1'><router-outlet></router-outlet></main>
