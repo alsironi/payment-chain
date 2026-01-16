@@ -2,8 +2,8 @@
 <mat-toolbar color='primary'>
   <span>{{ title }}</span>
   <span class='spacer'></span>
-  <a mat-button routerLink='/customers'>Customers</a>
-  <a mat-button routerLink='/products'>Products</a>
-  <a mat-button routerLink='/transactions'>Transactions</a>
+  <a mat-button routerLink='/customers' (click)='focusMain()'>Customers</a>
+  <a mat-button routerLink='/products' (click)='focusMain()'>Products</a>
+  <a mat-button routerLink='/transactions' (click)='focusMain()'>Transactions</a>
 </mat-toolbar>
 <main id='main-content' class='shell' tabindex='-1'><router-outlet></router-outlet></main>

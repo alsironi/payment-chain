@@ -10,4 +10,10 @@ import { MatButtonModule } from '@angular/material/button';
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.css']
 })
-export class AppComponent { title = 'Payment Chain'; }
+export class AppComponent {
+  title = 'Payment Chain';
+
+  focusMain(): void {
+    document.getElementById('main-content')?.focus();
+  }
+}
