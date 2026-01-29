@@ -29,4 +29,17 @@ describe('CustomerService', () => {
     expect(req.request.method).toBe('POST');
     req.flush({ id: 1, ...payload });
   });
+
+  it('deletes a customer', () => {
+    service.delete(4).subscribe();
+    const req = http.expectOne(`${environment.apiBaseUrl}/customers/4`);
+    expect(req.request.method).toBe('DELETE');
+    req.flush(null);
+  });
+
+  it('searches with q param', () => {
+    service.getAll('acme').subscribe();
+    const req = http.expectOne(`${environment.apiBaseUrl}/customers?q=acme`);
+    req.flush([]);
+  });
 });
