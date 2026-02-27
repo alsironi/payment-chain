@@ -3,6 +3,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { Transaction, TransactionPayload, TransactionStatus } from '../models/transaction.model';
+import { retryWithJitter } from '../../shared/utils/retry-jitter';
 
 @Injectable({ providedIn: 'root' })
 export class TransactionService {
@@ -13,7 +14,7 @@ export class TransactionService {
     let params = new HttpParams();
     if (status) params = params.set('status', status);
     if (customerId != null) params = params.set('customerId', String(customerId));
-    return this.http.get<Transaction[]>(this.url, { params });
+    return this.http.get<Transaction[]>(this.url, { params }).pipe(retryWithJitter());
   }
 
   getById(id: number): Observable<Transaction> {
