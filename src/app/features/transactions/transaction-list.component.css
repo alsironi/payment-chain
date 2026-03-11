@@ -1,2 +1,3 @@
 .panel{margin-bottom:1rem}.toolbar{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin:1rem 0}.full{width:100%}.err{color:#b91c1c}
 .status-pending{background:#fff3cd}.status-settled{background:#d1e7dd}.status-failed{background:#f8d7da}.status-cancelled{background:#e2e3e5}
+mat-card-content{padding-top:.5rem!important}
