@@ -12,7 +12,7 @@
           <mat-option value='cancelled'>Cancelled</mat-option>
         </mat-select>
       </mat-form-field>
-      <button mat-raised-button color='primary' type='button' (click)='reload()'>Refresh</button>
+      <button mat-raised-button color='primary' type='button' (click)='reload()' [attr.aria-busy]='loading()'>Refresh</button>
     </div>
     <mat-spinner *ngIf='loading()' diameter='36'></mat-spinner>
     <div aria-live='polite'><p class='err' *ngIf='error()' role='alert'>{{ error() }}</p></div>
