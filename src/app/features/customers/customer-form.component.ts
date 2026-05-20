@@ -6,6 +6,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { Customer, CustomerPayload } from '../../core/models/customer.model';
+import { createCustomerDraft } from './customer.defaults';
 import { createCustomerForm } from './customer.form';
 
 @Component({
@@ -30,4 +31,9 @@ export class CustomerFormComponent implements OnChanges {
     if (this.form.invalid) { this.form.markAllAsTouched(); return; }
     this.save.emit(this.form.getRawValue());
   }
+
+  reset(): void {
+    this.form.reset(createCustomerDraft());
+  }
 }
+
