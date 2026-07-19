@@ -4,12 +4,12 @@ Financial-sector Angular client for customers, products, and transactions.
 
 ## Stack
 
-- Angular **19** + Angular Material
-- Signals, typed reactive forms, optimistic updates
+- (currently) Angular 19 + Angular Material
+- Signals, typed reactive forms...
 - SSR-safe auth/storage helpers
 - Coverage target **92%**
 
-## 2026 maintenance
+## 2026 checklist
 
 - a11y skip link & focus management
 - Retry with jitter on transaction lists
